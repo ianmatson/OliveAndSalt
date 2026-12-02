@@ -2,6 +2,7 @@
 	import Navigation from '$lib/components/Navigation.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import ContactForm from '$lib/components/ContactForm.svelte';
+	import ClosedBanner from '$lib/components/ClosedBanner.svelte';
 	import Section from '$lib/components/ui/Section.svelte';
 	import BenefitsGrid from '$lib/components/ui/BenefitsGrid.svelte';
 	import ContactInfo from '$lib/components/ui/ContactInfo.svelte';
@@ -95,6 +96,7 @@
 </svelte:head>
 
 <div class="bg-bone min-h-screen">
+	<ClosedBanner />
 	<Navigation />
 
 	<!-- Hero Section -->
