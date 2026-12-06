@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { cn } from '$lib/utils';
-	import { Button } from '$lib/components/ui/button';
 	import * as Drawer from '$lib/components/ui/drawer';
 	import { NAV_ITEMS, COMPANY_INFO } from '$lib/constants';
 
@@ -96,13 +95,6 @@
 				</div>
 			</div>
 
-			<!-- Desktop CTA Button -->
-			<div class="hidden md:block">
-				<Button variant="secondary" onclick={() => handleDesktopNavClick('#consultation')}>
-					Book Consultation
-				</Button>
-			</div>
-
 			<!-- Mobile menu button -->
 			<div class="md:hidden">
 				<Drawer.Root bind:open={mobileMenuOpen}>
@@ -137,15 +129,6 @@
 											{item.label}
 										</button>
 									{/each}
-								</div>
-								<div class="pt-4">
-									<Button
-										variant="secondary"
-										class="w-full"
-										onclick={() => handleNavClick('#consultation')}
-									>
-										Book Consultation
-									</Button>
 								</div>
 							</div>
 						</div>

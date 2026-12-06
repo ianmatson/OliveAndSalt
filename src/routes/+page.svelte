@@ -1,11 +1,9 @@
 <script lang="ts">
 	import Navigation from '$lib/components/Navigation.svelte';
 	import { Button } from '$lib/components/ui/button';
-	import ContactForm from '$lib/components/ContactForm.svelte';
 	import ClosedBanner from '$lib/components/ClosedBanner.svelte';
 	import Section from '$lib/components/ui/Section.svelte';
 	import BenefitsGrid from '$lib/components/ui/BenefitsGrid.svelte';
-	import ContactInfo from '$lib/components/ui/ContactInfo.svelte';
 	import * as Popover from '$lib/components/ui/popover';
 	import * as HoverCard from '$lib/components/ui/hover-card';
 	import * as Dialog from '$lib/components/ui/dialog';
@@ -13,7 +11,6 @@
 	import { onMount } from 'svelte';
 	import {
 		PROCESS_STEPS,
-		CONSULTATION_EXPECTATIONS,
 		PRICING,
 		COMPANY_INFO,
 		IMAGES,
@@ -22,6 +19,9 @@
 		VALUES
 	} from '$lib/constants';
 	import { scrollToSection } from '$lib/utils/navigation';
+
+	const pageTitle = "Olive & Salt | No longer accepting clients";
+	const pageDescription = "Olive & Salt is no longer accepting new clients. Thank you for your support.";
 
 	let heroSection: HTMLElement;
 	let processCards: HTMLElement[] = [];
@@ -43,16 +43,16 @@
 
 <svelte:head>
 	<!-- Essential SEO Meta Tags -->
-	<title>{COMPANY_INFO.meta.title}</title>
-	<meta name="description" content={COMPANY_INFO.meta.description} />
+	<title>{pageTitle}</title>
+	<meta name="description" content={pageDescription} />
 	<link rel="canonical" href={COMPANY_INFO.website} />
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:locale" content="en_US" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={COMPANY_INFO.website} />
-	<meta property="og:title" content={COMPANY_INFO.meta.title} />
-	<meta property="og:description" content={COMPANY_INFO.meta.description} />
+	<meta property="og:title" content={pageTitle} />
+	<meta property="og:description" content={pageDescription} />
 	<meta property="og:image" content={`${COMPANY_INFO.website}/${COMPANY_INFO.meta.image}`} />
 	<meta property="og:image:type" content="image/png" />
 	<meta
@@ -67,8 +67,8 @@
 	<!-- Twitter -->
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:url" content={COMPANY_INFO.website} />
-	<meta name="twitter:title" content={COMPANY_INFO.meta.title} />
-	<meta name="twitter:description" content={COMPANY_INFO.meta.description} />
+	<meta name="twitter:title" content={pageTitle} />
+	<meta name="twitter:description" content={pageDescription} />
 	<meta name="twitter:image" content={`${COMPANY_INFO.website}/${COMPANY_INFO.meta.image}`} />
 	<meta name="twitter:image:alt" content="Olive & Salt social preview image" />
 
@@ -152,9 +152,6 @@
 
 				<!-- Mobile CTAs - Stack vertically -->
 				<div class="space-y-3">
-					<Button size="lg" class="h-12 w-full" onclick={() => scrollToSection('#consultation')}>
-						{MESSAGES.consultation.cta}
-					</Button>
 					<Button
 						variant="secondary"
 						size="lg"
@@ -185,9 +182,6 @@
 						</div>
 
 						<div class="flex flex-col gap-4 sm:flex-row">
-							<Button size="lg" onclick={() => scrollToSection('#consultation')}>
-								{MESSAGES.consultation.cta}
-							</Button>
 							<Button variant="secondary" size="lg" onclick={() => scrollToSection('#process')}>
 								See How It Works →
 							</Button>
@@ -534,52 +528,6 @@
 		</div>
 	</Section>
 
-	<!-- Contact Form Section -->
-	<Section id="consultation" background="gradient">
-		<div class="mx-auto max-w-4xl">
-			<div class="mb-8 text-center md:mb-12">
-				<h2 class="text-olive mb-3 text-2xl font-bold sm:text-3xl md:mb-4 md:text-4xl">
-					Ready to Get Started?
-				</h2>
-				<p class="text-charcoal/80 mx-auto max-w-2xl px-4 text-base leading-relaxed md:text-xl">
-					Let's chat about your needs and create a meal plan that brings joy back to your table. No
-					pressure, just a friendly conversation about good food.
-				</p>
-			</div>
-
-			<div class="space-y-6 lg:grid lg:grid-cols-3 lg:items-start lg:gap-8 lg:space-y-0">
-				<!-- Contact Form -->
-				<div class="order-2 lg:order-1 lg:col-span-2">
-					<ContactForm />
-				</div>
-
-				<!-- Contact Info Sidebar -->
-				<div class="order-1 space-y-4 md:space-y-6 lg:order-2">
-					<div class="bg-olive/10 rounded-xl p-4 md:p-6">
-						<h3 class="text-olive mb-3 text-base font-semibold md:mb-4 md:text-lg">
-							What to Expect
-						</h3>
-						<div class="text-charcoal/80 space-y-2 text-xs md:space-y-3 md:text-sm">
-							{#each CONSULTATION_EXPECTATIONS as expectation (expectation)}
-								<div class="flex items-start gap-2 md:gap-3">
-									<span class="text-terracotta font-bold">{expectation.step}</span>
-									<span>{expectation.description}</span>
-								</div>
-							{/each}
-						</div>
-					</div>
-
-					<div class="bg-terracotta/10 rounded-xl p-4 md:p-6">
-						<h3 class="text-olive mb-3 text-base font-semibold md:mb-4 md:text-lg">
-							Prefer to Call?
-						</h3>
-						<ContactInfo />
-					</div>
-				</div>
-			</div>
-		</div>
-	</Section>
-
 	<!-- Footer -->
 	<footer class="bg-charcoal text-bone py-12">
 		<div class="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -599,7 +547,7 @@
 					>
 					<a
 						href="mailto:{CONTACT_INFO.email.address}"
-						class="text-bone/70 hover:text-bone transition-colors">Email</a
+						class="text-bone/70 hover:text-bone transition-colors">Existing client email</a
 					>
 				</div>
 				<div class="border-bone/20 text-bone/60 border-t pt-6 text-sm">
